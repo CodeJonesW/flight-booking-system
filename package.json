@@ -1,0 +1,26 @@
+{
+  "name": "flight-booking-system",
+  "version": "1.0.0",
+  "description": "Flight booking system demonstrating transactional outbox pattern",
+  "scripts": {
+    "test:setup": "docker-compose up -d postgres localstack && sleep 5",
+    "test:services": "docker-compose up -d flight-service payment-service",
+    "test:e2e": "jest --config jest.config.js --runInBand",
+    "test:teardown": "docker-compose down -v",
+    "test": "npm run test:setup && npm run test:services && sleep 3 && npm run test:e2e",
+    "dev:services": "docker-compose up"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^20.0.0",
+    "jest": "^29.5.0",
+    "ts-jest": "^29.1.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sqs": "^3.400.0",
+    "@types/pg": "^8.15.5",
+    "axios": "^1.6.0",
+    "pg": "^8.16.3"
+  }
+}
